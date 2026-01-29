@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Team Management System</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <h1>Team Management System</h1>
+        <p>Manage users and tasks from one console.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Users</h2>
+          <button id="refreshUsers" class="ghost">Refresh</button>
+        </div>
+
+        <form id="userForm" class="form-grid">
+          <input type="hidden" id="userId" />
+          <label>
+            Name
+            <input id="userName" required placeholder="Alice" />
+          </label>
+          <label>
+            Email
+            <input id="userEmail" type="email" required placeholder="alice@example.com" />
+          </label>
+          <label>
+            Role
+            <select id="userRole" required>
+              <option value="LEADER">LEADER</option>
+              <option value="MEMBER">MEMBER</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button type="submit" id="userSubmit">Create User</button>
+            <button type="button" id="userCancel" class="ghost">Cancel</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Tasks</h2>
+          <button id="refreshTasks" class="ghost">Refresh</button>
+        </div>
+
+        <form id="taskForm" class="form-grid">
+          <input type="hidden" id="taskId" />
+          <label>
+            Title
+            <input id="taskTitle" required placeholder="Design API" />
+          </label>
+          <label>
+            Description
+            <input id="taskDescription" placeholder="Draft endpoints" />
+          </label>
+          <label>
+            Status
+            <select id="taskStatus">
+              <option value="TODO">TODO</option>
+              <option value="IN_PROGRESS">IN_PROGRESS</option>
+              <option value="DONE">DONE</option>
+            </select>
+          </label>
+          <label>
+            Deadline
+            <input id="taskDeadline" type="date" />
+          </label>
+          <label>
+            Assigned User ID
+            <input id="taskAssignedUserId" type="number" required min="1" />
+          </label>
+          <div class="form-actions">
+            <button type="submit" id="taskSubmit">Create Task</button>
+            <button type="button" id="taskCancel" class="ghost">Cancel</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Deadline</th>
+                <th>Assigned</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tasksTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Activity</h2>
+          <button id="clearLog" class="ghost">Clear</button>
+        </div>
+        <pre id="log" class="log"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
